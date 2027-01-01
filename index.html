@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Le kien toan Ban Hau can</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{background:#f8fafc} .tab-active{background:#b91c1c;color:white}
+  </style>
+</head>
+<body class="text-slate-900">
+  <header class="sticky top-0 z-20 bg-white border-b border-red-100">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div><h1 class="font-extrabold text-red-700">Le kien toan Ban Hau can</h1><p class="text-xs text-slate-500">LCD Khoa Ke toan</p></div>
+      <button id="adminBtn" class="rounded-xl bg-slate-900 px-3 py-2 text-sm font-bold text-white">Quan tri</button>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-4 py-6">
+    <nav class="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1 mb-5">
+      <button class="tab-btn tab-active rounded-xl py-2 text-sm font-bold" data-tab="head">Bau Truong Ban</button>
+      <button class="tab-btn rounded-xl py-2 text-sm font-bold text-slate-600" data-tab="deputy">Bau Pho Ban</button>
+      <button class="tab-btn rounded-xl py-2 text-sm font-bold text-slate-600" data-tab="result">Ket qua</button>
+    </nav>
+
+    <section id="head" class="tab-panel space-y-4">
+      <div class="rounded-2xl border bg-white p-5">
+        <h2 class="text-xl font-extrabold">Bau Truong Ban</h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <input id="headName" class="rounded-xl border px-3 py-3" placeholder="Ho va ten CTV">
+          <select id="headRole" class="rounded-xl border px-3 py-3">
+            <option value="0">-- Chon thanh phan --</option>
+            <option value="6">Nguyen Ban Can Su (6 vote)</option>
+            <option value="3">CTV K61 (3 vote)</option>
+            <option value="2">CTV K62 va K63 (2 vote)</option>
+            <option value="1">CTV K64 (1 vote)</option>
+          </select>
+        </div>
+        <p id="headRemain" class="mt-3 text-sm font-bold text-red-700">Phieu con lai: 0</p>
+        <div id="headCandidates" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+        <button id="submitHead" class="mt-4 w-full rounded-xl bg-red-700 px-4 py-3 font-bold text-white disabled:bg-slate-300" disabled>Gui phieu Truong Ban</button>
+      </div>
+    </section>
+
+    <section id="deputy" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl border bg-white p-5">
+        <h2 class="text-xl font-extrabold">Bau Pho Ban</h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <input id="deputyName" class="rounded-xl border px-3 py-3" placeholder="Ho va ten CTV">
+          <select id="deputyRole" class="rounded-xl border px-3 py-3">
+            <option value="0">-- Chon thanh phan --</option>
+            <option value="6">Nguyen Ban Can Su (6 vote)</option>
+            <option value="5">Tan BCS (5 vote)</option>
+            <option value="3">CTV K61 (3 vote)</option>
+            <option value="2">CTV K62 va K63 (2 vote)</option>
+            <option value="1">CTV K64 (1 vote)</option>
+          </select>
+        </div>
+        <p id="deputyRemain" class="mt-3 text-sm font-bold text-red-700">Phieu con lai: 0</p>
+        <div id="deputyCandidates" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+        <button id="submitDeputy" class="mt-4 w-full rounded-xl bg-red-700 px-4 py-3 font-bold text-white disabled:bg-slate-300" disabled>Gui phieu Pho Ban</button>
+      </div>
+    </section>
+
+    <section id="result" class="tab-panel hidden">
+      <div class="rounded-2xl border bg-white p-6 text-center">
+        <h2 class="text-xl font-extrabold">Ket qua</h2>
+        <p id="resultState" class="mt-2 text-sm text-slate-500">Ket qua dang duoc tong hop.</p>
+        <div id="resultContent" class="mt-5 grid gap-4 sm:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="hidden mt-6 rounded-2xl border bg-white p-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold">Bang quan tri</h2>
+        <button id="closeAdmin" class="text-sm font-bold text-slate-500">Dong</button>
+      </div>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <button id="publishBtn" class="rounded-xl bg-amber-500 px-4 py-3 font-bold">Cong bo ket qua</button>
+        <button id="resetBtn" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 font-bold text-red-700">Xoa du lieu bau cu</button>
+      </div>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div><h3 class="mb-2 font-bold">Ung cu vien Truong Ban</h3><textarea id="headList" class="h-28 w-full rounded-xl border p-3"></textarea></div>
+        <div><h3 class="mb-2 font-bold">Ung cu vien Pho Ban</h3><textarea id="deputyList" class="h-28 w-full rounded-xl border p-3"></textarea></div>
+      </div>
+      <button id="saveLists" class="mt-3 rounded-xl bg-slate-900 px-4 py-3 font-bold text-white">Luu danh sach</button>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 hidden -translate-x-1/2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white shadow-xl"></div>
+
+  <script>
+    const key='bhc-election-v1';
+    const defaults={
+      head:['Ung cu vien Truong Ban 1','Ung cu vien Truong Ban 2'],
+      deputy:['Ung cu vien Pho Ban 1','Ung cu vien Pho Ban 2','Ung cu vien Pho Ban 3','Ung cu vien Pho Ban 4'],
+      headVotes:[],deputyVotes:[],published:false,password:'admin2026'
+    };
+    let state=JSON.parse(localStorage.getItem(key)||'null')||structuredClone(defaults);
+    let headDraft={max:0,a:{}},deputyDraft={max:0,a:{}};
+    const save=()=>{localStorage.setItem(key,JSON.stringify(state));render()};
+    const toast=(t)=>{const el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2200)};
+
+    function totalVotes(votes,candidates){
+      const out={}; candidates.forEach(n=>out[n]=0);
+      votes.forEach(v=>Object.entries(v.a||{}).forEach(([n,p])=>{if(out[n]!=null)out[n]+=Number(p||0)}));
+      return out;
+    }
+    function ranked(votes,candidates){
+      const out=totalVotes(votes,candidates); const sum=Object.values(out).reduce((a,b)=>a+b,0);
+      return candidates.map(n=>({name:n,points:out[n],pct:sum?out[n]/sum*100:0})).sort((a,b)=>b.points-a.points);
+    }
+
+    function cards(container,candidates,draft,type){
+      const used=Object.values(draft.a).reduce((a,b)=>a+b,0);
+      container.innerHTML=candidates.map((n,i)=>`
+        <div class="rounded-2xl border p-4 ${draft.a[n]?'border-red-700 bg-red-50':''}">
+          <div class="font-bold">${i+1}. ${n}</div>
+          <div class="mt-3 flex items-center justify-between rounded-xl bg-slate-100 p-2">
+            <button class="adj h-9 w-9 rounded-lg border bg-white font-bold" data-type="${type}" data-name="${n}" data-op="-">-</button>
+            <span class="font-extrabold text-red-700">${draft.a[n]||0} vote</span>
+            <button class="adj h-9 w-9 rounded-lg bg-red-700 font-bold text-white" data-type="${type}" data-name="${n}" data-op="+">+</button>
+          </div>
+        </div>`).join('');
+      const remain=type==='head'?headDraft.max-used:deputyDraft.max-used;
+      document.getElementById(type+'Remain').textContent=`Phieu con lai: ${remain}`;
+      document.getElementById(type==='head'?'submitHead':'submitDeputy').disabled=draft.max===0||remain!==0;
+    }
+    function render(){
+      cards(document.getElementById('headCandidates'),state.head,headDraft,'head');
+      cards(document.getElementById('deputyCandidates'),state.deputy,deputyDraft,'deputy');
+      const head=ranked(state.headVotes,state.head),deputy=ranked(state.deputyVotes,state.deputy);
+      document.getElementById('headList').value=state.head.join('\n');
+      document.getElementById('deputyList').value=state.deputy.join('\n');
+      document.getElementById('publishBtn').textContent=state.published?'Dang cong bo - an ket qua':'Cong bo ket qua';
+      document.getElementById('resultState').textContent=state.published?'Ket qua da duoc cong bo chinh thuc.':'Ket qua dang duoc tong hop.';
+      document.getElementById('resultContent').innerHTML=state.published?`
+        ${head.length?`<div class="rounded-2xl bg-red-50 p-5"><p class="text-xs font-bold text-red-700">TRUONG BAN</p><p class="mt-2 text-xl font-extrabold">${head[0].name}</p><p class="text-sm">${head[0].points} vote</p></div>`:''}
+        ${deputy.slice(0,3).map((x,i)=>`<div class="rounded-2xl border p-5"><p class="text-xs font-bold text-red-700">PHO BAN ${i+1}</p><p class="mt-2 text-lg font-extrabold">${x.name}</p><p class="text-sm">${x.points} vote</p></div>`).join('')}
+      `:'';
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{
+      document.querySelectorAll('.tab-btn').forEach(x=>{x.classList.remove('tab-active');x.classList.add('text-slate-600')});
+      b.classList.add('tab-active');b.classList.remove('text-slate-600');
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));
+      document.getElementById(b.dataset.tab).classList.remove('hidden');
+    });
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('.adj');if(!b)return;
+      const draft=b.dataset.type==='head'?headDraft:deputyDraft;
+      const used=Object.values(draft.a).reduce((a,c)=>a+c,0),name=b.dataset.name;
+      if(b.dataset.op==='+'&&used<draft.max)draft.a[name]=(draft.a[name]||0)+1;
+      if(b.dataset.op==='-'&&(draft.a[name]||0)>0)draft.a[name]--;
+      render();
+    });
+    document.getElementById('headRole').onchange=e=>{headDraft={max:Number(e.target.value),a:{}};render()};
+    document.getElementById('deputyRole').onchange=e=>{deputyDraft={max:Number(e.target.value),a:{}};render()};
+    document.getElementById('submitHead').onclick=()=>{
+      const n=document.getElementById('headName').value.trim();if(!n)return toast('Nhap ho va ten CTV');
+      state.headVotes.push({n,a:{...headDraft.a}});headDraft={max:0,a:{}};document.getElementById('headName').value='';document.getElementById('headRole').value='0';save();toast('Da gui phieu Truong Ban');
+    };
+    document.getElementById('submitDeputy').onclick=()=>{
+      const n=document.getElementById('deputyName').value.trim();if(!n)return toast('Nhap ho va ten CTV');
+      state.deputyVotes.push({n,a:{...deputyDraft.a}});deputyDraft={max:0,a:{}};document.getElementById('deputyName').value='';document.getElementById('deputyRole').value='0';save();toast('Da gui phieu Pho Ban');
+    };
+    document.getElementById('adminBtn').onclick=()=>{
+      const p=prompt('Mat khau quan tri:', '');if(p===state.password){document.getElementById('adminPanel').classList.remove('hidden')}else if(p!==null)toast('Mat khau khong dung');
+    };
+    document.getElementById('closeAdmin').onclick=()=>document.getElementById('adminPanel').classList.add('hidden');
+    document.getElementById('publishBtn').onclick=()=>{state.published=!state.published;save();toast(state.published?'Da cong bo ket qua':'Da an ket qua')};
+    document.getElementById('resetBtn').onclick=()=>{if(confirm('Xoa toan bo du lieu bau cu?')){state.headVotes=[];state.deputyVotes=[];state.published=false;save();toast('Da xoa du lieu')}};
+    document.getElementById('saveLists').onclick=()=>{
+      state.head=document.getElementById('headList').value.split('\n').map(x=>x.trim()).filter(Boolean);
+      state.deputy=document.getElementById('deputyList').value.split('\n').map(x=>x.trim()).filter(Boolean);
+      save();toast('Da luu danh sach');
+    };
+    render();
+  </script>
+</body>
+</html>
